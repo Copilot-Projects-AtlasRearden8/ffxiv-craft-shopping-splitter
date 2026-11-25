@@ -1,0 +1,9 @@
+{
+  "name": "craft-gather-recipe-splitter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline checklist for gathering combined crafting ingredients by zone.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

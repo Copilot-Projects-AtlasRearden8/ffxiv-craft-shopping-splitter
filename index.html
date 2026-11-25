@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f1e9">
+    <title>Craft Gather — Recipe Shopping Splitter</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="core.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Craft Gather home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>craft<span class="brand-light">gather</span></span>
+      </a>
+      <span class="offline-label"><span aria-hidden="true"></span> Works offline</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR GATHERING COMPANION</p>
+        <h1 id="page-title">Plan once.<br><span>Gather by zone.</span></h1>
+        <p class="intro-copy">Bring your crafting recipes together and get one tidy checklist for each place you need to visit.</p>
+        <div class="privacy-note"><span aria-hidden="true">⌁</span> Your recipes stay in this browser. Nothing is uploaded.</div>
+      </section>
+
+      <section class="workspace" aria-label="Recipe and gathering workspace">
+        <div class="panel recipe-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">STEP 1</p>
+              <h2>Add your recipes</h2>
+            </div>
+            <span class="step-number" aria-hidden="true">01</span>
+          </div>
+          <p class="panel-description">Paste recipe data as JSON. Each ingredient needs a name and quantity; zone is optional.</p>
+          <label for="recipe-json">Recipe JSON</label>
+          <textarea id="recipe-json" rows="12" spellcheck="false" aria-describedby="json-help" placeholder='[
+  {
+    "name": "Example recipe",
+    "ingredients": [
+      { "name": "Example material", "quantity": 3, "zone": "North Fields" }
+    ]
+  }
+]'></textarea>
+          <p id="json-help" class="field-help">Add one recipe or an array. You can also use <code>qty</code> instead of <code>quantity</code>.</p>
+          <div class="button-row">
+            <button id="add-recipes" class="button button-primary" type="button">Add recipes <span aria-hidden="true">→</span></button>
+            <button id="load-example" class="button button-quiet" type="button">Try an example</button>
+          </div>
+          <div class="file-actions">
+            <button id="load-file-button" class="text-button" type="button">Load saved JSON</button>
+            <input id="load-file" type="file" accept=".json,application/json" hidden>
+            <span aria-hidden="true">·</span>
+            <button id="save-json" class="text-button" type="button">Save checklist JSON</button>
+          </div>
+          <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel checklist-panel">
+          <div class="panel-heading checklist-heading">
+            <div>
+              <p class="eyebrow">STEP 2</p>
+              <h2>Your gather list</h2>
+            </div>
+            <span id="item-count" class="count-pill">0 items</span>
+          </div>
+          <div class="list-toolbar">
+            <p id="recipe-count" class="recipe-count">No recipes added yet</p>
+            <button id="clear-list" class="text-button danger-text" type="button" disabled>Clear list</button>
+          </div>
+          <div id="checklist" class="checklist" aria-live="polite">
+            <div class="empty-state">
+              <span class="empty-icon" aria-hidden="true">✳</span>
+              <h3>Your next adventure starts here</h3>
+              <p>Add recipe ingredients to build a combined checklist, grouped by gathering zone.</p>
+            </div>
+          </div>
+          <div id="progress-wrap" class="progress-wrap" hidden>
+            <div class="progress-copy"><span>Gathering progress</span><span id="progress-label">0 of 0 gathered</span></div>
+            <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-it-works" aria-label="How it works">
+        <span class="how-icon" aria-hidden="true">↗</span>
+        <p><strong>A little format help</strong><br>Put your recipes in the box as JSON. Repeated ingredients are combined, and ingredients without a zone go into <em>Zone not specified</em>.</p>
+        <a href="README.md">See the format guide <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+
+    <footer>
+      <span>Made for crafters, by Asdale Dynamics, LLC</span>
+      <span>Fan-made tool · Not affiliated with any game publisher</span>
+    </footer>
+  </body>
+</html>
